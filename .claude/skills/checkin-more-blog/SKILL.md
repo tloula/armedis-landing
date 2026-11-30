@@ -64,5 +64,5 @@ The build must pass. Commit the regenerated `src/libs/blogData.js` and `public/s
 
 - Branch: the session's designated branch if one is given, otherwise `blog/<slug>`.
 - One commit: `Blog: <Title>` containing the `.mdx`, the image, and the regenerated files.
-- Open a PR to `main` (GitHub MCP, or `gh api repos/tloula/armedis-landing/pulls` if MCP is unavailable) titled `Blog: <Title>`. Body: target keyword, one-line summary, image credit, and the future URL `https://checkinmore.com/blog/<slug>`.
-- Merge it right away (merge commit) to publish; don't wait for review. The push to `main` triggers the Pages deploy. Report the live URL.
+- Open a PR to `main` with `gh api repos/tloula/armedis-landing/pulls -f title=... -f head=<branch> -f base=main -F body=@<file>` (REST only: `gh pr` and other GraphQL-based porcelain are refused, and the GitHub MCP tools are retired) titled `Blog: <Title>`. Body: target keyword, one-line summary, image credit, and the future URL `https://checkinmore.com/blog/<slug>`.
+- Merge it right away with `gh api -X PUT repos/tloula/armedis-landing/pulls/<n>/merge -f merge_method=merge` to publish; don't wait for review. The push to `main` triggers the Pages deploy. Report the live URL.
