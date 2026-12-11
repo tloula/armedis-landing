@@ -40,6 +40,7 @@ lens (`github.com/tloula/lens`) reads `PIXABAY_API_KEY` / `LENS_PIXABAY_API_KEY`
 ```sh
 command -v lens || uv tool install git+https://github.com/tloula/lens
 lens search "<concrete visual subject>" --orientation landscape --limit 8   # JSON: .photos[].{id,preview_url,alt}
+# ids are JSON strings (jq: .photos[] | select(.id=="123")); preview_urls expire, so fetch them right after the search.
 # curl 3-4 preview_url candidates one at a time, a few seconds apart (Pixabay returns 429 on bursts),
 # with a browser User-Agent into a fresh scratch subfolder, and look at them;
 # pick one whose subject is obvious at a glance
