@@ -29,6 +29,7 @@ image: "/images/<slug>.jpg"
 ```
 
 - Slug is the keyword in kebab-case. 900–1,400 words of body (not counting the FAQ), plain warm tone, short paragraphs, `##`/`###` headings, `---` between major sections, bold the keyword once early.
+- Check the body length before building: `awk '/^---$/{n++;next} n>=2' src/markdown/blog/<slug>.mdx | sed '/^## Frequently Asked Questions/,$d' | wc -w` (body after frontmatter, up to the FAQ; aim for ~1,300 so markdown syntax doesn't push it over).
 - Link to the homepage (`[… →](/)`) and to 1–2 related existing posts (`/blog/<slug>`).
 - End with a "Getting Started" section, `<DownloadButtons slug="<slug>" />`, and a short "Frequently Asked Questions" section.
 - Only use MDX components already used in other posts. Any `<Icon name="…" />` must exist in `iconMap` in `src/components/Blog/MdxComponents.tsx`.
